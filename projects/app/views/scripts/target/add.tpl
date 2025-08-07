@@ -1,0 +1,19 @@
+<?php 
+
+
+$url = $this->url([], 'admin_region');
+?><ol class="header">
+  <li><a href="<?= $url ?>">Направления</a></li>
+  <li><?php
+  	if($this->region){
+        $r = $this->region;
+        $url = $this->url(['id'=>$r->id], 'admin_region_edit');
+        ?><a href="<?= $url ?>"><?= $r->_name->default ?></a><?php
+  	}else{
+  		echo 'Регион не настроен';
+  	}
+  ?></li>
+  <li>Добавить</li>
+</ol><?php 
+echo $this->form; 
+

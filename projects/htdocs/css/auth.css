@@ -1,0 +1,99 @@
+/* формы авторизации */
+
+.auth-form .form{
+	background: #F2F2F2;
+	box-shadow: 0px 25px 25px rgba(0, 0, 0, 0.4);
+	border-radius: 8px;
+	padding: 30px;
+	margin-bottom: 30px; 
+}
+.auth-form h3{
+	font-weight: bold;
+	font-size: 25px;
+	line-height: 30px;
+	margin: 0 0 30px; 
+} 
+
+
+
+.auth-company h3 > div{
+	float: left;
+}
+.auth-company h3 > div + div{
+	margin-left: 30px; 
+}
+.auth-company h3 > div.switch	{
+	border-bottom: dashed 1px #000; 
+	cursor: pointer;
+}
+.auth-order{
+	background: #F2F2F2;
+	border-radius: 8px;
+	padding: 30px;
+}
+
+
+
+.auth-form .form-line{
+	padding: 30px 40px 33px 0 ;
+	border-bottom: 1px solid #DADADA;
+}
+.auth-form  .form-line-submit{
+	padding: 30px 0 0;
+}
+
+.auth-form .form-line i{
+	position: absolute;
+	display: block;
+	width:30px;
+	height: 30px;
+	border-radius: 30px; 
+	background: #286BB3;
+	text-align: center;
+	
+}
+
+.auth-form .form-control{
+	margin-left: 35px; 
+	border: 1px solid transparent;
+	outline: none;
+	box-shadow:none;
+	background: transparent;
+	Qdisplay: block;
+	Qwidth: 100%; 
+	qfont-size: 16px;
+	Qline-height: 35px; 
+	Qpadding: 6px 10px;
+}
+.auth-form .form-control:focus{
+	background: #fff;
+}
+
+
+.auth-form .help-block{
+	margin: 0 0 0 40px;
+	color: #E30613;
+}
+
+
+
+
+
+
+
+.restore{
+	margin-top: 30px; 
+}
+
+.restore .btn-restore{
+	display: block;
+}
+.restore .form-restore{
+	display: none;
+}
+.restore.open .btn-restore{
+	display: none;
+}
+.restore.open .form-restore{
+	display: block;
+}

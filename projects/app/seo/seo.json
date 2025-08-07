@@ -1,0 +1,224 @@
+{
+	"tour":{
+		"karelia":{
+			"target": 13
+		},
+		"karelia/1-days":{
+			"target": 13,
+	        "collection":41
+		},
+		"karelia/2-days":{
+			"target": 13,
+	        "collection":23
+		},
+		"karelia/3-days":{
+			"target": 13,
+	        "collection":43
+		},
+		"karelia/iz-moskvy":{
+			"target": 13,
+	        "collection":20
+		},
+		"karelia/iz-petrozavodska":{
+			"target": 13,
+	        "collection":21
+		},
+		"karelia/iz-sankt-peterburga":{
+			"target": 13,
+	        "collection":38
+		},
+		"karelia/novogodnij-otdyh":{
+			"target": 13,
+	        "collection":34
+		},
+		"karelia/onezhskoe-ozero":{
+			"target": 13,
+	        "collection":26
+		},
+		"karelia/otdyh-na-ozere":{
+			"target": 13,
+	        "collection":31
+		},
+		"karelia/otdyh-oseniu":{
+			"target": 13,
+	                "collection":35
+		},
+		"karelia/otdyh-s-detmi":{
+			"target": 13,
+	        "collection":32
+		},
+		"karelia/otdyh-v-karelii":{
+			"target": 13,
+	        "collection":36
+		},
+		"karelia/otdyh-zimoj":{
+			"target": 13,
+	        "collection":33
+		},
+		"karelia/retro-poezd":{
+			"target": 13,
+	        "collection":19
+		},
+		"karelia/weekend":{
+			"target": 13,
+	        "collection":22
+		},
+		"saint-petersburg/3-days":{
+			"target": 4,
+			"collection": 18
+		},
+		"saint-petersburg/romantic-tours":{
+			"target": 4,
+			"collection": 16
+		},
+		"saint-petersburg/weekend":{
+			"target": 4,
+			"collection": 17
+		},
+		"saint-petersburg":{
+			"target": 4
+		},
+		"velikiy-novgorod":{
+			"target": 12
+		},
+		"pskov":{
+			"target": 11
+		},
+		"prielbruse":{
+			"target": 159
+		},
+		"north-ossetia":{
+			"target": 226
+		},
+		"moscow":{
+			"target": 3
+		},
+		"kostroma":{
+			"target": 152
+		},
+		"kazan":{
+			"target": 42
+		},
+		"karachay-cherkessia":{
+			"target": 212
+		},
+		"kabardino-balkaria":{
+			"target": 213
+		},
+		"ingushetia":{
+			"target": 162
+		},
+		"dagestan":{
+			"target": 254
+		},
+		"baikal":{
+			"target": 23
+		}
+	},
+	"excursion": {
+
+		"karelia":{
+			"target": 13
+		},
+		"karelia/gornyj-park-ruskeala":{	
+			"target": 13,
+			"category":41
+		},
+		"karelia/kizhi":{
+			"target": 13,
+			"category":44
+		},
+		"karelia/ladozhskie-shkhery":{
+			"target": 13,
+			"category":46
+		},
+		"karelia/ostrov-valaam":{
+			"target": 13,
+			"category":45
+		},
+		"karelia/talviukko":{
+			"target": 13,
+			"category":43
+		},
+		"karelia/vodopad-ahvenkoski":{
+			"target": 13,
+			"category":40
+		},
+		"karelia/vodopad-belye-mosty":{
+			"target": 13,
+			"category":38
+		},
+		"karelia/vodopad-kivach":{
+			"target": 13,
+			"category":42
+		},
+		"karelia/vvulkan-girvas":{
+			"target": 13,
+			"category":39
+		},
+		"saint-petersburg/ermitazh":{
+			"target": 4,
+			"category":26
+		},
+		"saint-petersburg/finskiy-zaliv":{
+			"target": 4,
+			"category":37
+		},
+		"saint-petersburg/isaakievskiy-sobor":{
+			"target": 4,
+			"category":34
+		},
+		"saint-petersburg/kazanskiy-sobor":{
+			"target": 4,
+			"category":33
+		},
+		"saint-petersburg/kronshtadt":{
+			"target": 4,
+			"category":31
+		},
+		"saint-petersburg/obzornye":{
+			"target": 4,
+			"category":32
+		},
+		"saint-petersburg/palaces-mansions":{
+			"target": 4,
+			"category":30
+		},
+		"saint-petersburg/petropavlovskiy-sobor":{
+			"target": 4,
+			"category":36
+		},
+		"saint-petersburg/pushkin":{
+			"target": 4,
+			"category":27
+		},
+		"saint-petersburg/razvod-mostov":{
+			"target": 4,
+			"category":28
+		},
+		"saint-petersburg/smolniy-sobor":{
+			"target": 4,
+			"category":35
+		},
+		"saint-petersburg/temples-cathedrals":{
+			"target": 4,
+			"category":25
+		},
+		"saint-petersburg/roof":{
+			"target": 4,
+			"category":16
+		},
+		"velikiy-novgorod":{
+			"target": 12
+		},
+		"pskov":{
+			"target": 11
+		},
+		"kazan":{
+			"target": 42
+		},
+		"saint-petersburg":{
+			"target": 4
+		}
+	}
+}

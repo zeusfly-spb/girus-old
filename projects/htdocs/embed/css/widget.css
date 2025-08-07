@@ -1,0 +1,154 @@
+.girus_widget DIV,
+.girus_widget H1,
+.girus_widget A,
+.girus_widget IMG {
+    margin: 0;
+    padding: 0;
+    text-shadow: none;
+    border: none;
+    background: transparent;
+}
+
+.girus_widget {
+    display: inline-block;
+    font-family: 'Arial', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    letter-spacing: normal;
+    color: #333333;
+    line-height: normal;
+    background: #fff;
+}
+
+.girus_widget div {
+    margin: 0;
+    padding: 0;
+    color: #000000 !important;
+}
+    
+    .girus_widget .girus_banner {}
+
+        .girus_widget .girus_banner a {
+            text-decoration: none;
+            color: black;
+        }
+
+        .girus_widget .girus_banner img {
+            width: 20px;
+            height: 21px;
+            float: left;
+        }
+
+        .girus_widget .girus_banner div {
+            display: inline;
+            top: 2px;
+            left: 6px;
+            position: relative;
+        }
+    
+    .girus_widget .girus_container {
+        margin: 20px 0 0 0;
+        display: inline-block;
+    }
+
+    .girus_widget .girus_container .girus_block .girus_img{
+        background-color: #eee;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        width: 200px; 
+        height: 150px; 
+    }
+    
+    .girus_widget .girus_vertical {width: 520px;}
+
+        .girus_widget .girus_horizontal .girus_block {width: 200px;}
+
+        .girus_widget .girus_horizontal .girus_block + .girus_block{margin-left: 40px;}
+
+        .girus_widget .girus_block {
+            display: inline-block;
+            margin-bottom: 40px;
+        }
+
+        .girus_widget .girus_vertical .girus_block .girus_img {
+            float: left;
+            margin-right: 20px;
+        }
+
+        .girus_widget .girus_horizontal .girus_block .girus_img {margin-bottom: 10px;}
+
+        .girus_widget .girus_vertical .girus_info {
+            display: inline-block;
+            position: relative;  
+            overflow: hidden;
+            width: 300px;
+            height: 150px;
+        }
+        
+        .girus_widget .girus_horizontal .girus_info {
+            display: inline-block;
+            position: relative;  
+            overflow: hidden;
+            width: 200px;
+            height: 150px;
+        }
+
+        .girus_widget .girus_header {}
+
+        .girus_widget h1 {
+            font-weight: 700;
+            font-size: 16px;
+            margin: 0;
+            color: #D9001B;
+        }
+
+        .girus_widget .girus_description {
+            margin: 20px 0;
+            display: flex;
+        }
+
+        .girus_widget .girus_footer {
+            height: 48px;
+            padding-top: 24px;
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(255,255,255,1) 0%,rgba(255,255,255,1) 33%, rgba(255,255,255,0) 100%);
+        }
+
+        .girus_widget .girus_price {
+            position: absolute;
+            left:0; bottom:0;
+            font-size: 20px;
+            line-height: 20px;
+            font-weight: 700;
+        }
+
+        .girus_widget .girus_extra {
+            position: absolute;
+            right: 0; bottom: 0;
+            font-size: 16px;
+            line-height: 16px;
+            text-decoration: none;
+        }
+
+        .girus_widget .girus_extra {color: #D9001B;}
+
+    .girus_widget .girus_more {
+        margin: auto;
+        width: 207px;
+        color: #ffffff;
+        display: block;
+        padding: 10px 12px 10px;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: middle;
+        background-image: none;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        text-decoration: none;
+        background-color: rgba(217, 0, 27, 1);
+    }

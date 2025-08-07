@@ -1,0 +1,10 @@
+<?php
+$config['db']['params']['host'] = 'girus_mysql-5.7_1';
+$config['db']['params']['port'] = '3306';
+$config['db']['params']['dbname'] = 'getinruss2';
+$config['db']['params']['username'] = 'getinruss_test';
+$config['db']['params']['password'] = 'getinruss_test';
+$config['isTest'] = true;
+$config['site'] = 'http://girus.localhost';
+$config['host'] = 'girus.localhost';
+$config['isNoInternet'] = true;

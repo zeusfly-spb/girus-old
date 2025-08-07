@@ -1,0 +1,403 @@
+.calendar{
+  -webkit-touch-callout: none;
+    -webkit-user-select: none;
+     -khtml-user-select: none;
+       -moz-user-select: none;
+        -ms-user-select: none;
+            user-select: none;
+}
+.calendar .month{
+	min-width: 245px; 
+	width: 25%;
+	height: 245px; 
+	padding: 10px; 
+	float: left;
+}
+
+.calendar table{
+	border-spacing: 0;
+	border-collapse: collapse;
+	margin: 0 auto; 
+}
+.calendar caption{
+	text-align: center;
+}
+.calendar th{
+	border: none;
+	width:2em;
+	text-align: center; 
+	color: #aaa;
+	font-weight: normal; 
+}	
+
+.calendar td{
+	border: 1px solid #ddd;
+	width:2em;
+	text-align: center; 
+	color: #333;
+}	
+.calendar .future{
+	cursor:pointer;
+}
+.calendar .future:hover{
+	background: #ddd;
+}
+.calendar .active{
+	background-color: #337ab7;
+	color: #fff;
+}
+
+.calendar .past{
+	color: #999;
+}
+.calendar .tail{
+	color: #ccc;
+}
+/*color: #337ab7; */
+.calendar .today{
+	position: relative;
+}
+.calendar .today:before {
+    content: '';
+    display: inline-block;
+    border: solid transparent;
+    border-width: 0 0 7px 7px;
+    border-bottom-color: #337ab7;
+    border-top-color: rgba(0, 0, 0, 0.2);
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+}
+
+.calendar .active.today:before {
+	border-bottom-color: #fff;
+}
+
+
+
+
+.dropdown-input .dropdown-toggle{
+	width: 100%; 
+	text-align: left;
+	position: relative;
+	padding-right: 32px;
+	white-space: normal;
+}
+.dropdown-input .dropdown-toggle .caret{
+	position: absolute;
+	top:15px;
+	right: 12px;
+}
+.dropdown-input .value span{
+	white-space: nowrap;
+	display: inline-block;
+	margin-right: 5px;
+}
+
+.dropdown-input .value span.child{
+	font-size: 12px;
+}
+
+
+
+
+.dropdown-input .value .empty{
+	color: #aaa;
+}
+
+
+.dropdown-input li.child a{
+	padding-left: 40px;
+}
+
+.dropdown-input li.selected a:before{
+	content:"✓";
+	position: absolute;
+	left:5px;
+	font-size: 18px;
+}
+
+
+
+
+
+
+/*** Условия ***/
+.terms td{
+	padding: 2px 4px;
+}	
+
+.terms tr{
+	opacity: 0.5;
+}
+.terms tr.active{
+	opacity: 1;
+}
+
+
+.terms .form-control{
+	display: inline-block;
+	width: 50px;
+	font-size: 14px;
+	height: auto;
+	padding: 3px;
+	text-align: center;
+}
+
+
+.form-group-target,
+.form-group-town,
+.form-group-star,
+.form-group-food,
+.form-group-langs, 
+.form-group-duration,
+.form-group-hotel_star,
+.form-group-hotel_food
+{
+	float: left;
+	width:50%;
+	padding-right:10px; 
+}
+
+
+
+/*.form-group-timetable, */
+.form-group-pay_days,
+.form-group-stop_days,
+.form-group-quota,
+.form-group-quota1,
+.form-group-quota2  
+
+{
+	float: left;
+	width:50%;
+	padding-right:10px; 
+}
+
+.form-group-prices{
+	clear: 	both;
+}
+
+.form-group-terms, .form-group-dates{
+	clear: both;	
+}
+
+#SAVE{clear: both}
+
+
+/** цены  */
+.price-table th{
+	font-weight: normal;
+	font-size: 0.8em;
+}
+.price-table td{
+	padding: 5px 10px 0 0; 
+}
+.price-table  .price-error{
+	color: #a94442;
+	border-color: #a94442	
+}
+.price-message{
+	color: #a94442;
+	font-size: 0.8em;
+}
+
+
+/** просмотр тура  */
+
+.name-val {
+	border-top: 1px solid #eee; 
+	display: inline-block;
+}
+.name-val > div{
+	clear:both;
+	border-bottom: 1px solid #eee; 
+	padding: 5px 0;
+}
+.name-val .name{
+	float: left;
+	width: 200px;
+}
+.name-val .val{
+	margin-left: 220px;
+}
+.name-val .val:after{
+	content: " "
+}
+.media-icon{
+	max-width: 100px;
+	max-height: 100px;
+}
+
+/** форма настройки цены */
+
+.form-price{
+	width: 280px;
+	margin-bottom: 20px;
+}
+.form-price .form-group{
+	margin-bottom: 5px;
+}
+.form-price label{
+	margin: 0;
+	padding: 7px 0;
+	width: 160px;
+	float: left;
+}
+.form-price label + div{
+	margin-left: 160px;
+}
+.form-price .static{
+	display: table;
+}
+.form-price .static .value{
+	display: table-cell;
+	padding: 7px 12px;
+	width: 100%; 
+	text-align: right;
+}
+.form-price .static .unit{
+	display: table-cell;
+	padding: 7px 13px;
+	width: 1%; 
+}
+.form-price .form-control{
+	text-align: right;
+}
+.form-price .btn-submit{
+	width:120px; 
+}
+.has-error .btn{
+	border-color: #a94442;
+}
+
+.input-lines{
+	border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px 30px;
+}
+
+.input-lines input{
+	outline: none!important;
+	box-shadow:none; 
+	border: none;
+	border-bottom: 1px solid transparent;
+	width: 100%;
+}
+.input-lines input:hover{
+	border-color:rgba(51, 122, 183, 0.3);
+}
+.input-lines input:focus{
+	border-color:rgba(51, 122, 183, 1);
+}
+.input-lines input::placeholder{color: #ddd; }
+.input-lines input:-ms-input-placeholder{color: #ddd; }
+.input-lines input::-ms-input-placeholder{color: #ddd; }
+
+.input-program{
+
+}
+.input-program .day{
+	margin-bottom: 10px; 
+}
+.input-program .image{
+	width: 200px;
+	height: 200px;
+	float: left;
+	background: #eee;
+}
+.input-program .info{
+	margin-left: 220px;
+}
+
+.input-program .title{
+	margin-bottom: 10px;
+}
+.input-program .text{
+	resize: vertical;
+	height: 156px;
+}
+/*
+.input-program .media-input {
+    width: 100px;
+    height: 100px;
+}
+<i class="fas fa-plus"></i>
+*/
+.timetable > button{
+} 
+
+.timetable > div.item{
+	position: relative;
+	display: inline;
+	border-radius:4px;
+	border: 1px solid #ccc;
+	padding: 6px 12px;
+	margin-right: 10px; 
+	font-size: 14px;
+	line-height: 20px; 
+}
+.timetable > div.item > .remove{
+	color: #999;
+	text-decoration: none!important;  
+	margin-left: 10px; 
+}
+.timetable > div.add{
+	display: inline;
+}
+.timetable > div.add > input{
+	width:70px;
+	padding: 3px 6px;
+	border: 1px solid #ccc;
+	border-top-left-radius:4px;
+	border-bottom-left-radius:4px;
+}
+.timetable > div.add > a{
+	color: #999;
+	text-decoration: none!important;  
+	padding: 6px 10px;
+	border: 1px solid #ccc;
+	border-top-right-radius:4px;
+	border-bottom-right-radius:4px;
+	border-left: none; 
+
+}
+
+input[type="submit"]+input[type="submit"]{
+	margin-right: 5px;
+}
+
+
+
+
+
+.expr .dropdown{
+	display: inline-block;
+}	
+.expr input{
+	display: inline-block;
+	width: 100px;
+	text-align: center;
+	position: relative;
+	top:1px;
+
+}
+.expr .btn-go{
+	background-color: #e6e6e6;
+}
+.expr .const{
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.42857143;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: not-allowed;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+form .ml-tab {font-weight: bold;}

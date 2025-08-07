@@ -1,0 +1,194 @@
+
+/** загрузка картинок */
+.media-input {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+.media-loading {
+    position: absolute;
+    left: 0;right: 0;top: 0;bottom: 0;
+    background: rgba(255,255,255,0.7);
+    background: #fff;
+    display: none;
+}
+.media-loading .lds-rolling{
+    width: 100%;height: 100%;
+}
+
+
+.media-view {
+    position: absolute;
+    left: 0;right: 0;top: 0;bottom: 0;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+.media-background {
+    position: absolute;
+    left: 0;right: 0;top: 0;bottom: 0;
+    background-position: left top;
+    background-image: url(/img/tr.png); 
+}
+
+
+.media-empty{
+    position: absolute;
+    left: 0;right: 0;top: 0;bottom: 0;
+    cursor: pointer;
+    padding: 10px;
+    text-align: center;
+    background: #eee;
+    color: #999;
+}
+.media-drop{
+    position: absolute;
+    left: 0;right: 0;top: 0;bottom: 0;
+    cursor: pointer;
+    padding: 10px;
+    text-align: center;
+    border: 1px dotted #337ab7;
+    color:#337ab7;
+    background: #fff;
+    display: none;
+}
+
+
+
+.media-ctls{
+    position: relative;
+    text-align:center;
+    display: none;
+    padding:3px 9px 3px 6px;
+    position: absolute;
+    bottom: 0;
+    left:0;
+    right: 0;
+}
+
+
+.media-ctls .btn{
+    margin:3px;
+}
+.media-ctls .btn-default:hover{
+    background-color: #fff;
+}
+
+.media-input:hover .media-ctls{
+    display: block;
+}
+/** загрузка галереи */
+
+.media-list-item, .media-list-add{
+    float:left;
+    width:210px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+
+.media-list-add .btn:hover{
+    background: #fff;
+    opacity: 1;
+}
+
+.media-list-item{
+    padding: 20px 20px 10px;
+    border-radius:5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,.2);
+    background: #fff;
+}
+.media-list-item .close{
+    margin-top:-20px; 
+    margin-right: -15px; 
+    display: none;
+}
+.media-list-item:hover .close{
+    display: block;
+}
+
+
+.media-list-item label{
+    font-weight: normal;
+    color:#999; 
+    display: none;
+}
+.media-list-item .media-input{
+    width: 170px;
+    height:  170px;
+}
+
+.media-list-item .media-view{
+    background-color: transparent;
+   
+}
+
+
+.media-list-item .media-editable{
+    width:100%;
+    margin-top: 5px; 
+    border: none;
+    padding: 6px 12px;
+    text-align: center;
+}
+.media-list-item .media-editable::placeholder{
+    color: #aaa;
+}
+
+
+
+.media-list-item-buttons{
+    width:100%;
+    text-align:right;
+    padding-top: 3px;
+}
+/** спиннер loading.io */
+@keyframes lds-rolling {
+  0% {
+    -webkit-transform: translate(-50%, -50%) rotate(0deg);
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    -webkit-transform: translate(-50%, -50%) rotate(360deg);
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+@-webkit-keyframes lds-rolling {
+  0% {
+    -webkit-transform: translate(-50%, -50%) rotate(0deg);
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    -webkit-transform: translate(-50%, -50%) rotate(360deg);
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+.lds-rolling {
+  position: relative;
+}
+.lds-rolling div,
+.lds-rolling div:after {
+  position: absolute;
+  width: 106px;
+  height: 106px;
+  border: 6px solid #337ab7;
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+.lds-rolling div {
+  -webkit-animation: lds-rolling 1s linear infinite;
+  animation: lds-rolling 1s linear infinite;
+  top: 100px;
+  left: 100px;
+}
+.lds-rolling div:after {
+  -webkit-transform: rotate(90deg);
+  transform: rotate(90deg);
+}
+.lds-rolling {
+  width: 200px !important;
+  height: 200px !important;
+  -webkit-transform: translate(-100px, -100px) scale(1) translate(100px, 100px);
+  transform: translate(-100px, -100px) scale(1) translate(100px, 100px);
+}

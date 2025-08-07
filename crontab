@@ -1,0 +1,5 @@
+*/1  * * * *    cd  /var/www/app/bin; php main.php    >> /var/log/cron/main.log    2>&1
+0    4 * * *    cd  /var/www/app/bin; php etg.php     >> /var/log/cron/etg.log     2>&1
+*    * * * *    cd  /var/www/app/bin; php mail.php    >> /var/log/cron/mail.log    2>&1
+*/10 * * * *    cd  /var/www/app/bin; php resize.php  >> /var/log/cron/resize.log  2>&1
+0    3 * * *    cd  /var/www/app/bin; php sitemap.php >> /var/log/cron/sitemap.log 2>&1

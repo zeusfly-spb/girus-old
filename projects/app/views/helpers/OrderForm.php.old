@@ -1,0 +1,81 @@
+<?php
+/**  форма заказа */
+class Base_View_Helper_OrderForm extends Zend_View_Helper_Abstract{
+
+
+	public function orderForm($t, $isPartner){
+		$url = $this->view->url([], 'booking');
+		$html = '<form method="post" action="'.$url.'">';
+		$html .= '<div class="order-form">';
+		$html .= '<input type="hidden" name="booking" value="booking">';
+		$html .= '<input type="hidden" name="id" value="'.$t->id.'">';
+
+		// выбор даты
+		$dates = $t->_sale_dates;
+		$date = $dates[0];
+		$html .= '<div class="input dropdown date">';
+		$html .= '<input type="hidden" name="date" value="'.$date->value.'" data-stock="'.$date->stock.'">';
+		$html .= '<a class="dropdown-toggle" data-toggle="dropdown">
+					<i class="far fa-calendar"></i> 
+					<span class="value">'.$date->text.'</span>
+				</a>';
+		$html .= '<ul class="dropdown-menu">';
+				foreach ($dates as $l)
+					$html .= '<li><a href="#" data-value="'.$l->value.'" data-stock="'.$l->stock.'">'.$l->text.'</a></li>';
+		$html .= '</ul>';
+		$html .= '</div>';
+		// другие поля - зависят от типа услуги
+		$isTrip = ServiceModel::isTrip($t->type);
+		if($isTrip){
+			// количество человек
+			$counts = [];
+			for($i = 1; $i <= $t->_max_stock; $i++){
+				$text = Base_Talk::talkNumber($i, 'человек', 'человека', 'человек');
+				$counts[] = (object)['value' => $i,  'text'=> $text];
+			}
+			$count = $counts[0];
+
+			$html .= '<div class="input dropdown count">';
+			$html .= '<input type="hidden" name="qty" value="'.$count->value.'">';
+			$html .= '<a class="dropdown-toggle" data-toggle="dropdown">
+					<i class="far fa-user"></i> <span class="value">'.$count->text.'</span>
+				</a>';
+			$html .= '<ul class="dropdown-menu">';
+			foreach ($counts as $l)
+				$html .= '<li><a href="#" data-value="'.$l->value.'">'.$l->text.'</a></li>';
+			$html .= '</ul>';
+			$html .= '</div>';
+		}else{
+			// язык
+			// [id  code name]
+			$langs = $t->_langs;
+			$lang = $langs[0];
+			$html .= '<div class="input dropdown lang">';
+			$html .= '<input type="hidden" name="lang" value="'.$lang->id.'">';
+			$html .= '<a class="dropdown-toggle" data-toggle="dropdown">
+					<i class="far fa-comment-dots"></i> <span class="value">'.$lang->code.'</span>
+				</a>';
+			$html .= '<ul class="dropdown-menu">';
+			foreach ($langs as $l)
+				$html .= '<li><a href="#" data-value="'.$l->id.'">'.$l->code.'</a></li>';
+			$html .= '</ul>';
+			$html .= '</div>';
+		}
+
+		$html .= '<div class="sale">';
+		$html .= '<button class="booking red" role="submit">⟶</button>';
+		$html .= '<div class="price">';
+		if($isPartner){
+			$html .= '<i class="far fa-handshake" title="Партнерская цена"></i> ';
+			$html .= $t->price_partner;	
+		}else{
+			$html .= $t->price;
+		}
+		$html .= ' ₽</div>';
+		$html .= '</div>';
+		$html .= '</div>';
+		$html .= '</form>';
+		return $html;
+
+	}
+}

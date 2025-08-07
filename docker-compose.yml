@@ -1,0 +1,115 @@
+version: '3.4'
+
+networks:
+  girus:
+
+services:
+
+  php-7.1:
+    build:
+      context: .
+      dockerfile: ./php-workspace/Dockerfile
+      args:
+        DOCKER_PHP_VERSION: '8.1'
+        DOCKER_PHP_ENABLE_XDEBUG: ${DOCKER_PHP_ENABLE_XDEBUG}
+        TZ: ${WORKSPACE_TIMEZONE}
+    image: php-8.1
+    working_dir: /var/www
+    volumes:
+      - ./projects:/var/www
+      - ./php-ini/8.1/php.ini:/usr/local/etc/php/php.ini
+      - ./sphinx/reload:/var/run/reload
+    ports:
+      - "${PHP_8_1_PORT}:9000"
+    environment:
+      - MYSQL_HOST=girus_mysql-5.7_1
+      - MYSQL_DATABASE
+      - MYSQL_USER
+      - MYSQL_PASSWORD
+    networks:
+      - girus
+
+  thumbor:
+    image: apsl/thumbor-multiprocess:6.4.2-simd-sse4
+    restart: unless-stopped
+    volumes:
+      - ./projects:/var/www
+    environment:
+      THUMBOR_NUM_PROCESSES: "1"
+      ALLOW_UNSAFE_URL: "True"
+      LOADER: "thumbor.loaders.file_loader"
+      RESULT_STORAGE: "thumbor.result_storages.no_storage"
+      UPLOAD_ENABLED: "False"
+      SECURITY_KEY: "9rY92WXhVKw9CbeD0enmm8LMfGKnTOVHa3DWz85"
+      FILE_LOADER_ROOT_PATH: "/var/www/htdocs/media"
+      QUALITY: "90"
+    networks:
+      - girus
+
+  nginx:
+    image: nginx:stable-alpine
+    ports:
+      - "${NGINX_PORT}:80"
+    volumes:
+      - /var/lib/nginx/cache
+      - ./projects:/var/www
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - ./nginx/logs:/var/log/nginx/
+    depends_on:
+      - php-7.1
+      - mysql-5.7
+    environment:
+      TZ: ${WORKSPACE_TIMEZONE}
+    networks:
+      - girus
+
+  mysql-5.7:
+    container_name: girus_mysql-5.7_1
+    image: mysql:5.7
+    restart: unless-stopped
+    volumes:
+      - ./mysql-5.7/data:/var/lib/mysql
+      - ./mysql-5.7/conf.d:/etc/mysql/conf.d
+      - ./mysql-5.7/logs:/var/log/mysql/
+      - ./mysql-5.7/dump:/dump
+      - ./mysql-5.7/migrations:/migrations
+    ports:
+      - "${MYSQL_5_7_PORT}:3306"
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      TZ: ${WORKSPACE_TIMEZONE}
+    networks:
+      - girus
+
+  sphinx:
+    container_name: girus_sphinx_1
+    image: sphinx
+    build:
+      context: .
+      dockerfile: ./sphinx/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ./sphinx/data:/opt/sphinx/index
+      - ./sphinx/conf/sphinx.conf:/opt/sphinx/conf/sphinx.conf
+      - ./sphinx/reload:/var/run/reload
+      - ./sphinx/logs:/var/log/indexer
+    environment:
+      - MYSQL_HOST=girus_mysql-5.7_1
+      - MYSQL_DATABASE
+      - MYSQL_USER
+      - MYSQL_PASSWORD
+    ports:
+      - "${SPHINX_PORT}:9306"
+    healthcheck:
+      test: ["CMD", "/bin/sh", "-c", "test -f /var/run/reload/reload.flag && rm -f /var/run/reload/reload.flag && indexer --config /opt/sphinx/conf/sphinx.conf --rotate --all > /var/log/indexer/indexer.log; exit 0"]
+      interval: 1m
+      timeout: 120s
+      retries: 1
+      start_period: 1m
+    networks:
+      - girus

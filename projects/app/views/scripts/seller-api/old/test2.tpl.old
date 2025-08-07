@@ -1,0 +1,56 @@
+<?php ?>
+
+<div id="app">
+	<mc-wysiwyg v-model="html" :height="450" :hide="hide">
+	</mc-wysiwyg>
+</div>
+
+
+
+<style>
+	
+</style>
+
+
+
+
+<script src="https://unpkg.com/vue"></script>
+<script src="https://unpkg.com/http-vue-loader"></script>
+
+<link href="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.min.css" rel="stylesheet">
+
+
+<script>
+var log = console.log
+
+
+
+
+
+  //Vue.use(McWysiwyg.default);
+new Vue({
+	el: '#app',
+	components: {
+		'mc-wysiwyg': httpVueLoader('/js/v2/html.vue'),
+	},
+	data:{
+		html:   '<div>1 qweqwe</div>'+
+				'<div>2 qweqwe</div>'+
+				'<div>3 qweqwe</div>'+
+				'<div>4 qweqwe</div>',
+		hide: {
+			indent: true,
+			outdent: true,
+			alignLeft: true,
+			alignRight: true,
+			alignCenter: true,
+			strikethrough: true,
+			table: true,
+			url: true,
+
+		},
+	}
+});
+
+
+</script>

@@ -1,0 +1,150 @@
+version: '3.5'
+networks:
+    default:
+    girus_common:
+        external: true
+services:
+  php-7.1:
+    image: ${PHP_IMAGE}
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: ./php-workspace/Dockerfile
+      args:
+        DOCKER_PHP_VERSION: '8.1'
+        DOCKER_PHP_ENABLE_XDEBUG: ${DOCKER_PHP_ENABLE_XDEBUG}
+        TZ: ${WORKSPACE_TIMEZONE}
+    container_name: php_girus_${ENV:-develop}
+    hostname: php_girus_${ENV:-develop}
+    volumes:
+      - /mnt/media_${ENV:-develop}:/var/www/htdocs/media
+      - /srv/logs/${ENV:-develop}/php:/var/www/logs
+      - /srv/sphinx_${ENV:-develop}/reload:/var/run/reload
+    environment:
+      - MYSQL_HOST
+      - MYSQL_DATABASE
+      - MYSQL_USER
+      - MYSQL_PASSWORD
+      - SPHINX_HOST
+      - SPHINX_PORT
+      - SMTP_HOST
+      - SITE_URL
+      - IS_TEST
+      - HOST
+      - SENTRY_DSN
+      - SENTRY_ENV
+      - SELLER_ADMIN
+      - ALLOW_LOCALHOST_REDIRECT
+      - ALLOW_SELLER_MUTANTS
+    networks:
+      - default
+      - girus_common
+
+  cron:
+    image: ${PHP_IMAGE}
+    restart: unless-stopped
+    working_dir: /var/www/app/bin
+    user: root
+    command: crond -f -d 8 -L /dev/stdout
+    container_name: cron_girus_${ENV:-develop}
+    hostname: cron_girus_${ENV:-develop}
+    volumes:
+      - /mnt/media_${ENV:-develop}:/var/www/htdocs/media
+      - /srv/sphinx_${ENV:-develop}/reload:/var/run/reload
+      - /srv/logs/${ENV:-develop}/cron:/var/log/cron
+      - /srv/logs/${ENV:-develop}/php:/var/www/logs
+      - /mnt/tmp_${ENV:-develop}:/var/www/tmp
+    environment:
+      - MYSQL_HOST
+      - MYSQL_DATABASE
+      - MYSQL_USER
+      - MYSQL_PASSWORD
+      - SPHINX_HOST
+      - SPHINX_PORT
+      - SMTP_HOST
+      - SITE_URL
+      - IS_TEST
+      - HOST
+      - SENTRY_DSN
+      - SENTRY_ENV
+    networks:
+      - default
+      - girus_common
+
+  thumbor:
+    image: apsl/thumbor-multiprocess:6.4.2-simd-sse4
+    restart: unless-stopped
+    container_name: thumbor_girus_${ENV:-develop}
+    hostname: thumbor_girus_${ENV:-develop}
+    volumes:
+      - /mnt/media_${ENV:-develop}:/var/www/htdocs/media
+    environment:
+      THUMBOR_NUM_PROCESSES: "4"
+      ALLOW_UNSAFE_URL: "True"
+      LOADER: "thumbor.loaders.file_loader"
+      RESULT_STORAGE: "thumbor.result_storages.no_storage"
+      UPLOAD_ENABLED: "False"
+      SECURITY_KEY: "9rY92WXhVKw9CbeD0enmm8LMfGKnTOVHa3DWz85"
+      FILE_LOADER_ROOT_PATH: "/var/www/htdocs/media"
+      QUALITY: "90"
+    networks:
+      - default
+      - girus_common
+
+  nginx:
+    image: ${NGINX_IMAGE}
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: ./nginx/Dockerfile
+    container_name: nginx_girus_${ENV:-develop}
+    volumes:
+      - /mnt/media_${ENV:-develop}:/var/www/htdocs/media
+      - /srv/logs/${ENV:-develop}/nginx:/var/log/nginx
+      - /srv/cache/nginx_${ENV:-develop}:/var/lib/nginx/cache
+    environment:
+      TZ: ${WORKSPACE_TIMEZONE}
+    networks:
+      - default
+
+  sphinx:
+    image: ${SPHINX_IMAGE}
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: ./sphinx/Dockerfile
+    container_name: sphinx_girus_${ENV:-develop}
+    volumes:
+      - /srv/sphinx_${ENV:-develop}/data:/opt/sphinx/index
+      - /srv/sphinx_${ENV:-develop}/reload:/var/run/reload
+      - /srv/logs/${ENV:-develop}/sphinx:/var/log/indexer
+    environment:
+      - MYSQL_HOST
+      - MYSQL_DATABASE
+      - MYSQL_USER
+      - MYSQL_PASSWORD
+    healthcheck:
+      test: ["CMD", "/bin/sh", "-c", "indexer --config /opt/sphinx/conf/sphinx.conf --rotate --all > /var/log/indexer/indexer.log; exit 0"]
+      interval: 10m
+      timeout: 120s
+      retries: 1
+      start_period: 10m
+    networks:
+      - default
+      - girus_common
+
+  goose:
+    profiles: ["migrate"]
+    image: ${GOOSE_IMAGE}
+    container_name: goose_girus_${ENV:-develop}
+    build:
+      dockerfile: ./goose/Dockerfile
+      context: .
+    environment:
+      - MYSQL_HOST
+      - MYSQL_DATABASE
+      - MYSQL_USER
+      - MYSQL_PASSWORD
+    networks:
+      - default
+      - girus_common

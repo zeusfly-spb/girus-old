@@ -1,0 +1,17 @@
+<?php
+$config['db']['params']['host'] = getenv('MYSQL_HOST');
+$config['db']['params']['port'] = getenv('MYSQL_PORT') ?: '3306';
+$config['db']['params']['dbname'] = getenv('MYSQL_DATABASE');
+$config['db']['params']['username'] = getenv('MYSQL_USER');
+$config['db']['params']['password'] = getenv('MYSQL_PASSWORD');
+$config['sphinx']['params']['host'] = getenv('SPHINX_HOST');
+$config['sphinx']['params']['port'] = getenv('SPHINX_PORT') ?: '9306';
+$config['smtp']['host'] = getenv('SMTP_HOST');
+$config['isTest'] = getenv('IS_TEST') ? true : false;
+$config['site'] = getenv('SITE_URL');
+$config['host'] = getenv('HOST');
+$config['sentry_dsn'] = getenv('SENTRY_DSN');
+$config['sentry_env'] = getenv('SENTRY_ENV');
+$config['sellerAdmin'] = getenv('SELLER_ADMIN');
+$config['allowLocalhostRedirect'] = getenv('ALLOW_LOCALHOST_REDIRECT') ? true : false;
+$config['allowSellerMutants'] = getenv('ALLOW_SELLER_MUTANTS') ? true : false;

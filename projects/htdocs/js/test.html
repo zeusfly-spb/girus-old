@@ -1,0 +1,92 @@
+<html>
+<head>
+</head>
+<body></body>
+</html>
+<script>
+// получить наличие мест офера на указанную дату
+function getStock(offer, date){
+    if(offer)
+        for(var i = 0; i < offer.dates.length; i++){
+            var d = offer.dates[i]
+            if(d.date == date)
+                return d;
+        }
+    return null;
+}
+// создать заказ для указанной даты, отеля и выбраннызх номеров
+var createOrder = function(date, offer, rooms){
+    var order = {
+        rooms:[], cost: 0,
+        room: 0, room1: 0, room2: 0,
+        man: 0, adult: 0, child: 0,
+    }
+    offer.rooms.forEach(function(place){
+        var i = place.id
+        var count = rooms[i];
+        if(! count)
+            return
+        var priceAdult = i === 1 ? offer.prices[1] : offer.prices[0]
+        var priceExtra = offer.prices[i]
+
+        order.rooms.push([i, count])
+        order.room += count;
+        if(place.room === 2)
+            order.room2 += count;
+        else
+            order.room1 += count;
+
+        order.adult += place.adult * count
+        order.child += place.child * count
+        var qty = (place.adult + place.child) * count
+        order.man += qty
+        if (i === 2) {
+            order.cost += (place.adult - 1) * count * priceAdult + count * priceExtra
+        } else {
+            order.cost += place.adult * count * priceAdult + place.child * count * priceExtra
+        }
+    })
+    order.stock1 = order.room1
+    order.stock2 = order.man - order.room1
+
+    var stock = getStock(offer, date)
+    order.isOnStock = (
+        order.stock1 <= stock.stock1 &&
+        order.stock2 <= stock.stock2
+    )
+
+    return order.room  ? order : null;
+
+}
+var offer = JSON.parse('{"id":"913",' +
+    '"prices":["100","110","120","130","140","150"],' +
+    '"dates":[{"date":"2021-04-23","stock1":"2","stock2":"10"}],' +
+    '"rooms":[' +
+    '{"name":"Место в двухместном номере                       100", "room":2,"adult":2,"child":0,"id":0},' +
+    '{"name":"Место в одноместном номере                       110", "room":1,"adult":1,"child":0,"id":1},' +
+    '{"name":"Третий взрослый на дополнительной кровати        120", "room":2,"adult":3,"child":0,"id":2},' +
+    '{"name":"Ребёнок с 2 родителями без отдельной кровати     130", "room":2,"adult":2,"child":1,"id":3},' +
+    '{"name":"Ребёнок с 2 родителями на дополнительной кровати 140", "room":2,"adult":2,"child":1,"id":4},' +
+    '{"name":"Ребёнок с одним взрослым на основном месте       150", "room":2,"adult":1,"child":1,"id":5}' +
+    ']}')
+order = createOrder('2021-04-23', offer, {0: 1, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0})
+document.body.innerText+=order.cost+' '+(order.cost===200)+'\n'
+
+order = createOrder('2021-04-23', offer, {0: 0, 1: 1, 2: 0, 3: 0, 4: 0, 5: 0})
+document.body.innerText+=order.cost+' '+(order.cost===110)+'\n'
+
+order = createOrder('2021-04-23', offer, {0: 0, 1: 0, 2: 1, 3: 0, 4: 0, 5: 0})
+document.body.innerText+=order.cost+' '+(order.cost===320)+'\n'
+
+order = createOrder('2021-04-23', offer, {0: 0, 1: 0, 2: 0, 3: 1, 4: 0, 5: 0})
+document.body.innerText+=order.cost+' '+(order.cost===330)+'\n'
+
+order = createOrder('2021-04-23', offer, {0: 0, 1: 0, 2: 0, 3: 0, 4: 1, 5: 0})
+document.body.innerText+=order.cost+' '+(order.cost===340)+'\n'
+
+order = createOrder('2021-04-23', offer, {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 1})
+document.body.innerText+=order.cost+' '+(order.cost===250)+'\n'
+
+document.body.innerText+=JSON.stringify(offer, null, '\t')+'\n'
+
+</script>
